@@ -18,6 +18,7 @@ const CarelinePageHeader = () => {
                 <Link to="/health-awareness">{t.navHealthAwareness}</Link>
                 <Link to="/appointments">{t.navAppointments}</Link>
                 {user?.role === "doctor" && <Link to="/dataset">{t.navDataset}</Link>}
+                {user?.role === "doctor" && <Link to="/model-insights">{t.navInsights}</Link>}
             </nav>
             <div className="careline-header-tools">
                 <LanguageMenu className="careline-header-language" />

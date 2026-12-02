@@ -4,7 +4,7 @@ const translations = {
     en: {
         language: "Language",
         english: "English", hindi: "Hindi", kannada: "Kannada", tamil: "Tamil", telugu: "Telugu",
-        navCare: "Care", navHealthAwareness: "Health Awareness", navAppointments: "Appointments", navProfile: "Profile", navDataset: "Dataset",
+        navCare: "Care", navHealthAwareness: "Health Awareness", navAppointments: "Appointments", navProfile: "Profile", navDataset: "Dataset", navInsights: "Model insights",
         saveProfile: "Save profile", preferredLanguage: "Preferred language", phone: "Phone number", whatsappConsent: "I agree to receive appointment reminders on WhatsApp.",
         appointmentDetails: "Appointment details", backAppointments: "Back to appointments", status: "Status", dateTime: "Date and time", duration: "Duration", reasonVisit: "Reason for visit", approve: "Approve appointment", reject: "Reject request", loadingAppointment: "Loading appointment…",
         careSpace: "Your care space",
@@ -71,7 +71,7 @@ const translations = {
     hi: {
         language: "भाषा",
         english: "अंग्रेज़ी", hindi: "हिन्दी", kannada: "ಕನ್ನಡ", tamil: "தமிழ்", telugu: "తెలుగు",
-        navCare: "देखभाल", navHealthAwareness: "स्वास्थ्य जागरूकता", navAppointments: "अपॉइंटमेंट", navProfile: "प्रोफ़ाइल", navDataset: "डेटासेट",
+        navCare: "देखभाल", navHealthAwareness: "स्वास्थ्य जागरूकता", navAppointments: "अपॉइंटमेंट", navProfile: "प्रोफ़ाइल", navDataset: "डेटासेट", navInsights: "मॉडल विश्लेषण",
         saveProfile: "प्रोफ़ाइल सहेजें", preferredLanguage: "पसंदीदा भाषा", phone: "फ़ोन नंबर", whatsappConsent: "मैं WhatsApp पर अपॉइंटमेंट रिमाइंडर पाने के लिए सहमत हूँ।",
         appointmentDetails: "अपॉइंटमेंट का विवरण", backAppointments: "अपॉइंटमेंट पर वापस जाएं", status: "स्थिति", dateTime: "तारीख और समय", duration: "अवधि", reasonVisit: "मिलने का कारण", approve: "अपॉइंटमेंट स्वीकार करें", reject: "अनुरोध अस्वीकार करें", loadingAppointment: "अपॉइंटमेंट लोड हो रहा है…",
         careSpace: "आपकी देखभाल की जगह",
@@ -135,7 +135,7 @@ const translations = {
     },
     kn: {
         language: "ಭಾಷೆ", english: "ಇಂಗ್ಲಿಷ್", hindi: "ಹಿಂದಿ", kannada: "ಕನ್ನಡ", tamil: "ತಮಿಳು", telugu: "ತೆಲುಗು",
-        navCare: "ಆರೈಕೆ", navHealthAwareness: "ಆರೋಗ್ಯ ಜಾಗೃತಿ", navAppointments: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್‌ಗಳು", navProfile: "ಪ್ರೊಫೈಲ್", navDataset: "ಡೇಟಾಸೆಟ್",
+        navCare: "ಆರೈಕೆ", navHealthAwareness: "ಆರೋಗ್ಯ ಜಾಗೃತಿ", navAppointments: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್‌ಗಳು", navProfile: "ಪ್ರೊಫೈಲ್", navDataset: "ಡೇಟಾಸೆಟ್", navInsights: "ಮಾದರಿ ಒಳನೋಟಗಳು",
         saveProfile: "ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ", preferredLanguage: "ಆದ್ಯತೆಯ ಭಾಷೆ", phone: "ಫೋನ್ ಸಂಖ್ಯೆ", whatsappConsent: "WhatsApp ನಲ್ಲಿ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ನೆನಪಿನ ಸಂದೇಶಗಳನ್ನು ಸ್ವೀಕರಿಸಲು ನಾನು ಒಪ್ಪುತ್ತೇನೆ.",
         appointmentDetails: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ವಿವರಗಳು", backAppointments: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್‌ಗಳಿಗೆ ಹಿಂತಿರುಗಿ", status: "ಸ್ಥಿತಿ", dateTime: "ದಿನಾಂಕ ಮತ್ತು ಸಮಯ", duration: "ಅವಧಿ", reasonVisit: "ಭೇಟಿಯ ಕಾರಣ", approve: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಅನುಮೋದಿಸಿ", reject: "ವಿನಂತಿಯನ್ನು ತಿರಸ್ಕರಿಸಿ", loadingAppointment: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
         heroEyebrow: "ಮಾನವೀಯ ಆರೈಕೆ, ಬುದ್ಧಿವಂತ ಸಂಪರ್ಕ", heroTitleOne: "ಆರೈಕೆ", heroTitleTwo: "ಮನೆಗೆ ಹತ್ತಿರ.", heroDescription: "ಆರೋಗ್ಯ ಸೇವೆಯನ್ನು ಸರಳವಾಗಿ ಅನುಭವಿಸಲು ಒಂದು ಉತ್ತಮ ಮಾರ್ಗ.", begin: "ನಿಮ್ಮ ಆರೈಕೆ ಪ್ರಯಾಣ ಪ್ರಾರಂಭಿಸಿ", signUp: "ಸೈನ್ ಅಪ್", signIn: "ಲಾಗಿನ್", openCare: "ನಿಮ್ಮ ಆರೈಕೆಯನ್ನು ತೆರೆಯಿರಿ", approach: "ಕೇರ್‌ಲೈನ್ ವಿಧಾನ", designed: "ನಿಮಗಾಗಿ ವಿನ್ಯಾಸಗೊಳಿಸಲಾಗಿದೆ", contact: "ಸಂಪರ್ಕ", scrollExplore: "ಅನ್ವೇಷಿಸಲು ಸ್ಕ್ರೋಲ್ ಮಾಡಿ", careCloser: "ಆರೈಕೆ, ನಿಮ್ಮ ಮನೆಯ ಹತ್ತಿರ.", approachTitle: "ಆರೋಗ್ಯ ಸೇವೆ", approachTitleAccent: "ಇನ್ನಷ್ಟು ಮಾನವೀಯವಾಗಬಹುದು.", approachNote: "ಸ್ಪಷ್ಟತೆ, ನಿರಂತರತೆ ಮತ್ತು ನಿಮ್ಮ ಜೊತೆ ಯಾರೋ ಇದ್ದಾರೆ ಎಂಬ ಭಾವನೆಗೆ ನಾವು ಆದ್ಯತೆ ನೀಡುತ್ತೇವೆ.", calmerPath: "ಶಾಂತವಾದ", forward: "ಮುಂದಿನ ಹೆಜ್ಜೆ.", closingKicker: "ಉತ್ತಮ ಅನುಭವ ಸಾಧ್ಯ", closingTitle: "ಪ್ರಾರಂಭಿಸಿ", closingAccent: "ಒಂದು ಸಣ್ಣ ಹೆಜ್ಜೆಯಿಂದ.", closingButton: "ಕೇರ್‌ಲೈನ್ ಪರಿಚಯ", backTop: "ಮೇಲಕ್ಕೆ",
@@ -143,7 +143,7 @@ const translations = {
     },
     ta: {
         language: "மொழி", english: "ஆங்கிலம்", hindi: "இந்தி", kannada: "கன்னடம்", tamil: "தமிழ்", telugu: "தெலுங்கு",
-        navCare: "பராமரிப்பு", navHealthAwareness: "சுகாதார விழிப்புணர்வு", navAppointments: "சந்திப்புகள்", navProfile: "சுயவிவரம்", navDataset: "தரவுத்தொகுப்பு",
+        navCare: "பராமரிப்பு", navHealthAwareness: "சுகாதார விழிப்புணர்வு", navAppointments: "சந்திப்புகள்", navProfile: "சுயவிவரம்", navDataset: "தரவுத்தொகுப்பு", navInsights: "மாதிரி நுண்ணறிவு",
         saveProfile: "சுயவிவரத்தைச் சேமி", preferredLanguage: "விருப்ப மொழி", phone: "தொலைபேசி எண்", whatsappConsent: "WhatsApp-ல் சந்திப்பு நினைவூட்டல்களைப் பெற ஒப்புக்கொள்கிறேன்.",
         appointmentDetails: "சந்திப்பு விவரங்கள்", backAppointments: "சந்திப்புகளுக்குத் திரும்பு", status: "நிலை", dateTime: "தேதி மற்றும் நேரம்", duration: "கால அளவு", reasonVisit: "சந்திப்பிற்கான காரணம்", approve: "சந்திப்பை ஒப்புதல் அளி", reject: "கோரிக்கையை நிராகரி", loadingAppointment: "சந்திப்பு ஏற்றப்படுகிறது…",
         heroEyebrow: "மனிதநேய பராமரிப்பு, புத்திசாலித்தனமாக இணைக்கப்பட்டது", heroTitleOne: "பராமரிப்பு", heroTitleTwo: "உங்கள் வீட்டருகில்.", heroDescription: "சுகாதார சேவையை எளிதாக அணுகும் புதிய வழி.", begin: "உங்கள் பராமரிப்பு பயணத்தைத் தொடங்குங்கள்", signUp: "பதிவு செய்", signIn: "உள்நுழை", openCare: "உங்கள் பராமரிப்பைத் திறக்கவும்", approach: "கேர்லைன் அணுகுமுறை", designed: "உங்களுக்காக வடிவமைக்கப்பட்டது", contact: "தொடர்பு", scrollExplore: "ஆராய கீழே நகர்த்தவும்", careCloser: "பராமரிப்பு, உங்கள் வீட்டருகில்.", approachTitle: "சுகாதார சேவை", approachTitleAccent: "மேலும் மனிதநேயமாக இருக்கலாம்.", approachNote: "தெளிவு, தொடர்ச்சி மற்றும் உங்களுடன் ஒருவர் இருப்பது போன்ற உணர்வை நாங்கள் முன்னிலைப்படுத்துகிறோம்.", calmerPath: "அமைதியான", forward: "அடுத்த படி.", closingKicker: "சிறந்த அனுபவம் சாத்தியம்", closingTitle: "தொடங்குங்கள்", closingAccent: "ஒரு சிறிய படியுடன்.", closingButton: "கேர்லைனை சந்திக்கவும்", backTop: "மேலே",
@@ -151,7 +151,7 @@ const translations = {
     },
     te: {
         language: "భాష", english: "ఆంగ్లం", hindi: "హిందీ", kannada: "కన్నడ", tamil: "తమిళం", telugu: "తెలుగు",
-        navCare: "సంరక్షణ", navHealthAwareness: "ఆరోగ్య అవగాహన", navAppointments: "అపాయింట్‌మెంట్‌లు", navProfile: "ప్రొఫైల్", navDataset: "డేటాసెట్",
+        navCare: "సంరక్షణ", navHealthAwareness: "ఆరోగ్య అవగాహన", navAppointments: "అపాయింట్‌మెంట్‌లు", navProfile: "ప్రొఫైల్", navDataset: "డేటాసెట్", navInsights: "మోడల్ అంతర్దృష్టులు",
         saveProfile: "ప్రొఫైల్‌ను సేవ్ చేయండి", preferredLanguage: "ఇష్టమైన భాష", phone: "ఫోన్ నంబర్", whatsappConsent: "WhatsAppలో అపాయింట్‌మెంట్ రిమైండర్‌లు పొందడానికి నేను అంగీకరిస్తున్నాను.",
         appointmentDetails: "అపాయింట్‌మెంట్ వివరాలు", backAppointments: "అపాయింట్‌మెంట్‌లకు తిరిగి వెళ్లండి", status: "స్థితి", dateTime: "తేదీ మరియు సమయం", duration: "వ్యవధి", reasonVisit: "సందర్శన కారణం", approve: "అపాయింట్‌మెంట్‌ను ఆమోదించండి", reject: "అభ్యర్థనను తిరస్కరించండి", loadingAppointment: "అపాయింట్‌మెంట్ లోడ్ అవుతోంది…",
         heroEyebrow: "మానవీయ సంరక్షణ, తెలివిగా అనుసంధానం", heroTitleOne: "సంరక్షణ", heroTitleTwo: "ఇంటికి దగ్గరగా.", heroDescription: "ఆరోగ్య సేవలను సులభంగా పొందడానికి మరింత మెరుగైన మార్గం.", begin: "మీ సంరక్షణ ప్రయాణాన్ని ప్రారంభించండి", signUp: "సైన్ అప్", signIn: "సైన్ ఇన్", openCare: "మీ సంరక్షణను తెరవండి", approach: "కేర్‌లైన్ విధానం", designed: "మీ కోసం రూపొందించబడింది", contact: "సంప్రదించండి", scrollExplore: "చూడటానికి స్క్రోల్ చేయండి", careCloser: "సంరక్షణ, మీ ఇంటికి దగ్గరగా.", approachTitle: "ఆరోగ్య సేవలు", approachTitleAccent: "మరింత మానవీయంగా ఉండవచ్చు.", approachNote: "స్పష్టత, నిరంతర సంరక్షణ మరియు మీతో ఎవరో ఉన్నారనే భావనకు మేము ప్రాధాన్యత ఇస్తాము.", calmerPath: "ప్రశాంతమైన", forward: "ముందడుగు.", closingKicker: "మంచి అనుభూతి సాధ్యమే", closingTitle: "ప్రారంభించండి", closingAccent: "ఒక చిన్న అడుగుతో.", closingButton: "కేర్‌లైన్‌ను కలవండి", backTop: "పైకి",
