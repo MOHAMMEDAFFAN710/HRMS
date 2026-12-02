@@ -59,3 +59,4 @@ healthcare_backend/ml/*.joblib
 
 # Unverified public analytics datasets
 healthcare_frontend/public/analytics-data/*.csv
+**/build-output.txt
