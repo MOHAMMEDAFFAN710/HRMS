@@ -181,6 +181,7 @@ function ExperienceLanding() {
           {user?.role === 'doctor' && <Link to="/dataset" onClick={() => setMenuOpen(false)}>{t.navDataset}</Link>}
         </nav>
         <label className="language-switcher"><span className="sr-only">{t.language}</span><select value={language} onChange={(event) => changeLanguage(event.target.value)} aria-label={t.language}><option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option></select></label>
+        {!user && <Link to="/register" className="nav-cta nav-signup">{t.signUp} <span>↗</span></Link>}
         <Link to={user ? "/telemedicine" : "/login"} className="nav-cta">{user ? t.openCare : t.signIn} <span>↗</span></Link>
         {user && <AccountActions />}
       </header>
@@ -214,4 +215,4 @@ function ExperienceLanding() {
   );
 }
 
-export default ExperienceLanding;
+export default ExperienceLanding;
