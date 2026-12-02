@@ -1,5 +1,5 @@
 import React, { useContext, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import AuthExperience from "../components/AuthExperience";
 import API from "../services/api";
 import { AuthContext } from "../contexts/AuthContext";
@@ -7,7 +7,8 @@ import "../styles/AuthRegistration.css";
 
 const Register = () => {
     const [form, setForm] = useState({ first_name: "", last_name: "", email: "", password: "", confirm_password: "", phone: "", date_of_birth: "", medical_history: "", allergies: "", emergency_contact: "", specialization: "", languages: "", experience_years: "" });
-    const [role, setRole] = useState("patient");
+    const [searchParams] = useSearchParams();
+    const role = searchParams.get("role") === "doctor" ? "doctor" : "patient";
     const [error, setError] = useState("");
     const [submitting, setSubmitting] = useState(false);
     const navigate = useNavigate();
@@ -45,7 +46,7 @@ const Register = () => {
             <p className="auth-intro">Your details are saved to your private {role} profile and can be updated later.</p>
             {error && <p role="alert" className="auth-error">{error}</p>}
             <form className="auth-form" onSubmit={handleRegister}>
-                <div className="auth-field"><label htmlFor="register-role">Account type</label><select id="register-role" value={role} onChange={(event) => setRole(event.target.value)}><option value="patient">Patient</option><option value="doctor">Doctor / clinician</option></select></div>
+                
                 <div className="auth-field-row">
                     <div className="auth-field"><label htmlFor="register-first-name">First name</label><input id="register-first-name" name="first_name" autoComplete="given-name" value={form.first_name} onChange={updateField} required /></div>
                     <div className="auth-field"><label htmlFor="register-last-name">Last name</label><input id="register-last-name" name="last_name" autoComplete="family-name" value={form.last_name} onChange={updateField} required /></div>
