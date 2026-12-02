@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import "../styles/.v.css";
+import "../styles/Analytics.css";
 
 const FILES = [
   { id: "appointments", label: "Appointments", file: "appointments.csv" },
@@ -154,8 +154,18 @@ function MedicinesView({ rows }) {
 
 function ThermalView({ rows }) {
   const valid = rows.filter((r) => Number.isFinite(Number(r.urb_lst_mean_c)));
-  const cities = useMemo(() => averageBy(valid, "city", "urb_lst_mean_c"), [rows]);
-  const seasons = useMemo(() => averageBy(valid, "season", "urb_lst_mean_c").map((r) => ({ ...r, label: titleCase(r.label) })), [rows]);
+  const cities = useMemo(
+  () => averageBy(valid, "city", "urb_lst_mean_c"),
+  [valid]
+);
+
+const seasons = useMemo(
+  () => averageBy(valid, "season", "urb_lst_mean_c").map((r) => ({
+    ...r,
+    label: titleCase(r.label),
+  })),
+  [valid]
+);
   const timeline = useMemo(() => {
     const grouped = new Map();
     valid.forEach((r) => {
@@ -166,7 +176,7 @@ function ThermalView({ rows }) {
       g.sum += value; g.count += 1; grouped.set(key, g);
     });
     return [...grouped.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([label, g]) => ({ label, value: g.sum / g.count }));
-  }, [rows]);
+  }, [valid]);
   const avg = valid.length ? valid.reduce((sum, r) => sum + Number(r.urb_lst_mean_c), 0) / valid.length : 0;
   const hotShare = valid.length ? valid.reduce((sum, r) => sum + (Number(r.urb_hot_share) || 0), 0) / valid.length * 100 : 0;
   return <>
@@ -242,12 +252,18 @@ export default function Analytics() {
     return () => { active = false; };
   }, []);
 
-  const allRows = datasets[dataset] || [];
+  const allRows = useMemo(() => datasets[dataset] || [], [datasets, dataset]);
   const rows = useMemo(() => {
-    const term = search.trim().toLowerCase();
-    if (!term) return allRows;
-    return allRows.filter((row) => Object.values(row).some((value) => String(value).toLowerCase().includes(term)));
-  }, [allRows, search, dataset]);
+  const term = search.trim().toLowerCase();
+
+  if (!term) return allRows;
+
+  return allRows.filter((row) =>
+    Object.values(row).some((value) =>
+      String(value).toLowerCase().includes(term)
+    )
+  );
+}, [allRows, search]);
   const activeLabel = FILES.find((f) => f.id === dataset)?.label || "Analytics";
   const renderView = () => {
     if (dataset === "appointments") return <AppointmentsView rows={rows} />;

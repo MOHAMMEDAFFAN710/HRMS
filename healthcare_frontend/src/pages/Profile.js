@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useCallback, useContext, useEffect, useState } from "react";
 import API from "../services/api";
 import { AuthContext } from "../contexts/AuthContext";
 import { useLanguage } from "../contexts/LanguageContext";
@@ -12,12 +12,32 @@ function Profile() {
     const [slot, setSlot] = useState({ weekday: 0, start_time: "09:00", end_time: "17:00", slot_minutes: 30 });
     const [message, setMessage] = useState("");
 
-    const load = async () => {
-        const response = user.role === "doctor" ? await API.getDoctorProfile() : await API.getPatientProfile();
-        setForm((current) => ({ ...current, ...response.data, phone: user.phone || "", preferred_language: user.preferred_language || "", whatsapp_opt_in: Boolean(user.whatsapp_opt_in), languages: (response.data.languages || []).join(", ") }));
-        if (user.role === "doctor") setAvailability((await API.getAvailability()).data);
-    };
-    useEffect(() => { load().catch(() => setMessage("Profile could not be loaded.")); }, [user]);
+    const load = useCallback(async () => {
+        if (!user) return;
+
+        const response =
+            user.role === "doctor"
+                ? await API.getDoctorProfile()
+                : await API.getPatientProfile();
+
+        setForm((current) => ({
+            ...current,
+            ...response.data,
+            phone: user.phone || "",
+            preferred_language: user.preferred_language || "",
+            whatsapp_opt_in: Boolean(user.whatsapp_opt_in),
+            languages: (response.data.languages || []).join(", "),
+        }));
+
+        if (user.role === "doctor") {
+            const availabilityResponse = await API.getAvailability();
+            setAvailability(availabilityResponse.data);
+        }
+    }, [user]);
+
+    useEffect(() => {
+        load().catch(() => setMessage("Profile could not be loaded."));
+    }, [load]);
 
     const save = async (event) => {
         event.preventDefault();
