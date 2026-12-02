@@ -7,6 +7,7 @@ class User(AbstractUser):
         role = models.CharField(max_length=10, choices=ROLE_CHOICES, default="patient")
         phone = models.CharField(max_length=30, blank=True)
         preferred_language = models.CharField(max_length=80, blank=True)
+        whatsapp_opt_in = models.BooleanField(default=False)
 
         def __str__(self):
                 return self.get_full_name() or self.username
@@ -127,3 +128,15 @@ class Notification(models.Model):
 
         class Meta:
                 ordering = ("-created_at",)
+
+
+class WhatsAppDailySummaryLog(models.Model):
+        user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="whatsapp_daily_summaries")
+        summary_date = models.DateField()
+        status = models.CharField(max_length=20, default="sent")
+        provider_message_id = models.CharField(max_length=160, blank=True)
+        error = models.TextField(blank=True)
+        created_at = models.DateTimeField(auto_now_add=True)
+
+        class Meta:
+                constraints = [models.UniqueConstraint(fields=("user", "summary_date"), name="unique_whatsapp_daily_summary_per_user_date")]

@@ -157,7 +157,7 @@ def user_logout(request):
 @permission_classes([IsAuthenticated])
 def current_user(request):
     if request.method == "PATCH":
-        for field in ("first_name", "last_name", "email", "phone", "preferred_language"):
+        for field in ("first_name", "last_name", "email", "phone", "preferred_language", "whatsapp_opt_in"):
             if field in request.data:
                 setattr(request.user, field, request.data[field])
         request.user.save()

@@ -8,7 +8,7 @@ from .models import Appointment, Availability, Consultation, Doctor, Message, No
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ("id", "username", "email", "first_name", "last_name", "role", "phone", "preferred_language")
+        fields = ("id", "username", "email", "first_name", "last_name", "role", "phone", "preferred_language", "whatsapp_opt_in")
 
 
 class PatientSerializer(serializers.ModelSerializer):

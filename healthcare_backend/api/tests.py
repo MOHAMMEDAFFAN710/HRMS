@@ -16,7 +16,7 @@ import secrets
 from rest_framework.authtoken.models import Token
 
 from .consumers import ConsultationConsumer
-from .models import Appointment, Availability, Consultation, ConsultationSocketTicket, Doctor, Message, Patient, User
+from .models import Appointment, Availability, Consultation, ConsultationSocketTicket, Doctor, Message, Notification, Patient, User
 
 
 class TelehealthWorkflowTests(APITestCase):
@@ -185,6 +185,31 @@ class TelehealthWorkflowTests(APITestCase):
 		self.authenticate_as(patient_user)
 		ice_ticket = self.client.post(reverse("consultation-socket-ticket", args=[consultation.id]))
 		self.assertEqual(ice_ticket.status_code, 200)
+
+	def test_call_lifecycle_events_are_role_restricted_and_notify_participants(self):
+		appointment, patient_user, doctor_user = self.make_appointment()
+		consultation = Consultation.objects.create(appointment=appointment, room_id="call-lifecycle-test")
+
+		patient_consumer = ConsultationConsumer()
+		patient_consumer.scope = {"user": patient_user}
+		patient_consumer.consultation_id = consultation.pk
+		request_result = patient_consumer.process_call_event("call_request")
+		self.assertEqual(request_result["event_type"], "incoming_call")
+		self.assertTrue(Notification.objects.filter(
+			recipient=doctor_user, title="Incoming consultation call"
+		).exists())
+
+		doctor_consumer = ConsultationConsumer()
+		doctor_consumer.scope = {"user": doctor_user}
+		doctor_consumer.consultation_id = consultation.pk
+		accept_result = doctor_consumer.process_call_event("call_accept")
+		self.assertEqual(accept_result["event_type"], "call_accepted")
+		self.assertTrue(Notification.objects.filter(
+			recipient=patient_user, title="Doctor accepted your call"
+		).exists())
+
+		patient_cannot_accept = patient_consumer.process_call_event("call_accept")
+		self.assertIn("error", patient_cannot_accept)
 
 	def test_unrelated_user_cannot_create_or_access_consultation(self):
 		appointment, patient_user, _ = self.make_appointment()

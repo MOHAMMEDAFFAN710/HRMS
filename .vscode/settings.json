@@ -1,8 +1,14 @@
+
 {
     "cSpell.words": [
         "authtoken",
         "corsheaders",
         "Telemedicine",
         "viewsets"
-    ]
+    ],
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+    "python.analysis.typeCheckingMode": "basic",
+    "python.analysis.autoImportCompletions": true,
+    "python.analysis.indexing": true,
+    "python-envs.defaultEnvManager": "ms-python.python:system"
 }

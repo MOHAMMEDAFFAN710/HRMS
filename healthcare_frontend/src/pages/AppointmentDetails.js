@@ -2,6 +2,7 @@ import React, { useCallback, useContext, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import API from "../services/api";
 import { AuthContext } from "../contexts/AuthContext";
+import { useLanguage } from "../contexts/LanguageContext";
 import "../styles/AppointmentDetails.css";
 
 const fmt = (value) => {
@@ -12,6 +13,7 @@ const fmt = (value) => {
 export default function AppointmentDetails() {
   const { appointmentId } = useParams();
   const { user } = useContext(AuthContext);
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [appointment, setAppointment] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -43,7 +45,7 @@ export default function AppointmentDetails() {
     } finally { setBusy(false); }
   };
 
-  if (loading) return <main className="appointment-detail-page"><p>Loading appointment…</p></main>;
+  if (loading) return <main className="appointment-detail-page"><p>{t.loadingAppointment}</p></main>;
   if (!appointment) return <main className="appointment-detail-page"><p role="alert">{error || "Appointment unavailable."}</p><Link to="/appointments">Back to appointments</Link></main>;
 
   const status = appointment.status || "BOOKED";
@@ -55,22 +57,22 @@ export default function AppointmentDetails() {
   const canJoin = ["CONFIRMED", "IN_PROGRESS"].includes(status);
 
   return <main className="appointment-detail-page">
-    <Link className="appointment-detail-back" to="/appointments">← Back to appointments</Link>
+    <Link className="appointment-detail-back" to="/appointments">{`← ${t.backAppointments}`}</Link>
     <section className="appointment-detail-card">
       <p className="appointment-detail-eyebrow">{isDoctor ? "DOCTOR WORKSPACE" : "YOUR CARE"}</p>
-      <h1>Appointment details</h1>
+      <h1>{t.appointmentDetails}</h1>
       <p className="appointment-detail-intro">Review the appointment before entering the private consultation room.</p>
       {error && <p className="appointment-detail-error" role="alert">{error}</p>}
-      <div className="appointment-detail-status"><span>Status</span><strong>{status.replaceAll("_", " ")}</strong></div>
+      <div className="appointment-detail-status"><span>{t.status}</span><strong>{status.replaceAll("_", " ")}</strong></div>
       <dl className="appointment-detail-grid">
-        <div><dt>{isDoctor ? "Patient" : "Doctor"}</dt><dd>{participant}</dd></div>
-        <div><dt>Date and time</dt><dd>{fmt(appointment.start_at)}</dd></div>
-        <div><dt>Duration</dt><dd>{appointment.start_at && appointment.end_at ? `${Math.max(1, Math.round((new Date(appointment.end_at)-new Date(appointment.start_at))/60000))} minutes` : "Not specified"}</dd></div>
-        <div><dt>Reason for visit</dt><dd>{appointment.reason || "Telehealth consultation"}</dd></div>
+        <div><dt>{isDoctor ? (t.patient || "Patient") : (t.doctor || "Doctor")}</dt><dd>{participant}</dd></div>
+        <div><dt>{t.dateTime}</dt><dd>{fmt(appointment.start_at)}</dd></div>
+        <div><dt>{t.duration}</dt><dd>{appointment.start_at && appointment.end_at ? `${Math.max(1, Math.round((new Date(appointment.end_at)-new Date(appointment.start_at))/60000))} minutes` : "Not specified"}</dd></div>
+        <div><dt>{t.reasonVisit}</dt><dd>{appointment.reason || "Telehealth consultation"}</dd></div>
       </dl>
       {isDoctor && status === "BOOKED" && <div className="appointment-detail-actions">
-        <button disabled={busy} onClick={() => transition("CONFIRMED")}>{busy ? "Saving…" : "Approve appointment"}</button>
-        <button className="secondary" disabled={busy} onClick={() => transition("CANCELLED")}>Reject request</button>
+        <button disabled={busy} onClick={() => transition("CONFIRMED")}>{busy ? (t.saving || "Saving…") : t.approve}</button>
+        <button className="secondary" disabled={busy} onClick={() => transition("CANCELLED")}>{t.reject}</button>
       </div>}
       {!isDoctor && status === "BOOKED" && <p className="appointment-detail-note">Your request is waiting for the doctor to approve it. The consultation link will become available after approval.</p>}
       {canJoin && <div className="appointment-detail-call">

@@ -45,8 +45,11 @@ function ChatConsult() {
                         API.getMessages(id),
                     ]);
 
-                const selected = consultationResponse.data.find(
-                    (item) => String(item.id) === id
+                const consultationRows = Array.isArray(consultationResponse.data)
+                    ? consultationResponse.data
+                    : (consultationResponse.data?.results || []);
+                const selected = consultationRows.find(
+                    (item) => String(item.id) === String(id)
                 );
 
                 if (!selected || selected.ended_at) {

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { useLanguage } from "../contexts/LanguageContext";
 import { Link } from "react-router-dom";
 import CarelinePageHeader from "../components/CarelinePageHeader";
 import "../styles/HealthAwareness.css";
@@ -52,10 +53,7 @@ const LANGUAGES = [
 ];
 
 export default function HealthAwareness() {
-  const [language, setLanguage] = useState(() => {
-    try { return localStorage.getItem("careline-awareness-language") || "en"; }
-    catch { return "en"; }
-  });
+  const { language, changeLanguage } = useLanguage();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [expanded, setExpanded] = useState(null);
@@ -64,25 +62,19 @@ export default function HealthAwareness() {
     ["all", copy.all], ["Prevention", copy.prevention], ["Family health", copy.family],
     ["Wellbeing", copy.wellbeing], ["Everyday health", copy.everyday]
   ];
-  const categoryFor = (itemCategory) => {
-    if (itemCategory === "Prevention") return copy.prevention;
-    if (itemCategory === "Family health") return copy.family;
-    if (itemCategory === "Wellbeing") return copy.wellbeing;
-    return copy.everyday;
-  };
   const items = useMemo(() => copy.items.map((item, index) => ({
     id: index, title: item[0], category: item[1], body: item[2], takeaway: item[3]
   })).filter((item) => {
-    const matchesCategory = category === "all" || item.category === categoryFor(category);
+    const categoryLabels = {
+      Prevention: copy.prevention,
+      "Family health": copy.family,
+      Wellbeing: copy.wellbeing,
+      "Everyday health": copy.everyday
+    };
+    const matchesCategory = category === "all" || item.category === categoryLabels[category];
     const searchText = `${item.title} ${item.category} ${item.body}`.toLowerCase();
     return matchesCategory && searchText.includes(query.toLowerCase());
   }), [copy, category, query]);
-  const changeLanguage = (value) => {
-    setLanguage(value);
-    try { localStorage.setItem("careline-awareness-language", value); } catch {}
-    setExpanded(null);
-  };
-
   return (
     <div className="health-awareness-page">
       <CarelinePageHeader />
@@ -93,7 +85,7 @@ export default function HealthAwareness() {
           <p className="ha-intro">{copy.intro}</p>
           <div className="ha-language">
             <label htmlFor="ha-language-select">{copy.language}</label>
-            <select id="ha-language-select" value={language} onChange={(event) => changeLanguage(event.target.value)}>
+            <select id="ha-language-select" value={language} onChange={(event) => { changeLanguage(event.target.value); setExpanded(null); }}>
               {LANGUAGES.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
             </select>
           </div>

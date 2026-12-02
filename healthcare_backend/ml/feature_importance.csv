@@ -1,0 +1,7 @@
+Feature,Importance
+numeric__waiting_days,0.6514507976014043
+numeric__Age,0.3012034173705203
+numeric__appointment_weekday,0.03658552654768
+numeric__appointment_month,0.0036489369696670773
+categorical__Gender_F,0.0036431937971376427
+categorical__Gender_M,0.0034681277135905977

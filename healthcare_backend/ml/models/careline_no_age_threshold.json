@@ -1,0 +1,11 @@
+{
+    "threshold": 0.2124944095172183,
+    "calibration": "sigmoid",
+    "target_validation_recall": 0.7,
+    "features": [
+        "Gender",
+        "waiting_days",
+        "appointment_weekday",
+        "appointment_month"
+    ]
+}

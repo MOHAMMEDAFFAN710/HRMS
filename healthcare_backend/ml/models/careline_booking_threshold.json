@@ -1,0 +1,5 @@
+{
+    "threshold": 0.20424040838656968,
+    "calibration": "sigmoid",
+    "target_validation_recall": 0.7
+}

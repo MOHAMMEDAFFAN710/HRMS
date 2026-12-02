@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState, useContext } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams, useParams } from "react-router-dom";
+import { useContext } from "react";
 import API from "../services/api";
 import { AuthContext } from "../contexts/AuthContext";
 import "../styles/video.css";
@@ -13,9 +14,11 @@ function formatClock(totalSeconds) {
 }
 
 function VideoConsult({ appointmentId: appointmentIdProp }) {
-    const { appointmentId: routeAppointmentId } = useParams();
     const { user } = useContext(AuthContext);
     const [searchParams] = useSearchParams();
+    const { appointmentId: routeAppointmentId } = useParams();
+    const appointmentId = appointmentIdProp || routeAppointmentId || searchParams.get("appointment");
+    const consultationId = searchParams.get("consultation");
     const [consultation, setConsultation] = useState(null);
     const [status, setStatus] = useState("Preparing your consultation");
     const startSessionRef = useRef(null);
@@ -582,12 +585,6 @@ function VideoConsult({ appointmentId: appointmentIdProp }) {
     useEffect(() => {
         mountedRef.current = true;
         cleanupRef.current = false;
-        const appointmentId =
-    appointmentIdProp ||
-    routeAppointmentId ||
-    searchParams.get("appointment");
-
-const consultationId = searchParams.get("consultation");
         let cancelled = false;
 
         const initialize = async () => {
@@ -647,7 +644,7 @@ const consultationId = searchParams.get("consultation");
             stopMedia();
             if (remoteVideoElement) remoteVideoElement.srcObject = null;
         };
-  }, [searchParams, user, appointmentIdProp, routeAppointmentId]);
+    }, [appointmentId, consultationId, user]);
 
     useEffect(() => {
         const updateFullscreen = () => setIsFullscreen(document.fullscreenElement === stageRef.current);

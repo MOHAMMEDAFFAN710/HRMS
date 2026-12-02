@@ -176,11 +176,11 @@ function ExperienceLanding() {
           <a href="#approach" onClick={() => setMenuOpen(false)}>{t.approach}</a>
           <a href="#services" onClick={() => setMenuOpen(false)}>{t.designed}</a>
           <a href="#contact" onClick={() => setMenuOpen(false)}>{t.contact || 'Contact'}</a>
-          {user && <Link to="/appointments" onClick={() => setMenuOpen(false)}>Appointments</Link>}
-          {user && <Link to="/profile" onClick={() => setMenuOpen(false)}>Profile</Link>}
-          {user?.role === 'doctor' && <Link to="/dataset" onClick={() => setMenuOpen(false)}>Dataset</Link>}
+          {user && <Link to="/appointments" onClick={() => setMenuOpen(false)}>{t.navAppointments}</Link>}
+          {user && <Link to="/profile" onClick={() => setMenuOpen(false)}>{t.navProfile}</Link>}
+          {user?.role === 'doctor' && <Link to="/dataset" onClick={() => setMenuOpen(false)}>{t.navDataset}</Link>}
         </nav>
-        <label className="language-switcher"><span className="sr-only">{t.language}</span><select value={language} onChange={(event) => changeLanguage(event.target.value)} aria-label={t.language}><option value="en">EN</option><option value="hi">हि</option></select></label>
+        <label className="language-switcher"><span className="sr-only">{t.language}</span><select value={language} onChange={(event) => changeLanguage(event.target.value)} aria-label={t.language}><option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option></select></label>
         <Link to={user ? "/telemedicine" : "/login"} className="nav-cta">{user ? t.openCare : t.signIn} <span>↗</span></Link>
         {user && <AccountActions />}
       </header>

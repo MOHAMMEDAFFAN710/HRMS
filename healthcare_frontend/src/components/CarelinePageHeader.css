@@ -29,3 +29,5 @@
     .care-account-name { display: none; }
     .careline-page-header > nav { gap: 14px; }
 }
+.careline-language-select select { max-width: 118px; padding: 7px 8px; border: 1px solid rgba(16,35,38,.25); background: #f2f5ee; color: #102326; font: 600 11px Manrope, sans-serif; }
+.careline-language-select { display: inline-flex; align-items: center; }

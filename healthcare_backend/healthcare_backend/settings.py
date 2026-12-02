@@ -21,12 +21,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-1q82i@wwfj=p#_7!w9nc#_pq$tjv4vs=(d9ft258rud)etoxpt'
+#SECRET_KEY = 'django-insecure-1q82i@wwfj=p#_7!w9nc#_pq$tjv4vs=(d9ft258rud)etoxpt'
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 
+DEBUG = os.environ.get("DJANGO_DEBUG", "False").lower() == "true"
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+#DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [host.strip() for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,testserver").split(",") if host.strip()]
 
 AUTH_USER_MODEL = 'api.User'  # Replace 'api' with your actual app name
 

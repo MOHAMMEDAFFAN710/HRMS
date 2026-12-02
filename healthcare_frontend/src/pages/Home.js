@@ -1,6 +1,7 @@
 
 
 import React, { useState } from "react";
+import { useLanguage } from "../contexts/LanguageContext";
 import { Routes, Route, Link } from "react-router-dom";
 import AppointmentList from "../components/AppointmentList";
 
@@ -27,7 +28,7 @@ const Home = () => {
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
     const [darkMode, setDarkMode] = useState(false); // Dark mode state
-
+    const { language, changeLanguage, t } = useLanguage();
 
     // Toggle dark mode
     const toggleDarkMode = () => {
@@ -47,8 +48,8 @@ const Home = () => {
                     </div>
                     <nav className={menuOpen ? "nav open" : "nav"}>
                         <ul>
-                            <li><Link to="/home">Home</Link></li>
-                            <li><Link to="/appointments">Appointments</Link></li>
+                            <li><Link to="/home">{t.homeLabel || "Home"}</Link></li>
+                            <li><Link to="/appointments">{t.navAppointments}</Link></li>
                             {/* Telemedicine Dropdown */}
                             <li
                                 className="dropdown"
@@ -56,7 +57,7 @@ const Home = () => {
                                 onMouseLeave={() => setDropdownOpen(false)}
                             >
                                 <Link to="/telemedicine" className="dropdown-toggle">
-                                    Telemedicine ⏷
+                                    {t.navCare || "Telemedicine"} ⏷
                                 </Link>
                                 {dropdownOpen && (
                                     <ul className="dropdown-menu">
@@ -67,6 +68,16 @@ const Home = () => {
                             </li>
                         </ul>
                     </nav>
+                    <label className="careline-language-picker">
+                        <span>{t.language}</span>
+                        <select aria-label={t.language} value={language} onChange={(event) => changeLanguage(event.target.value)}>
+                            <option value="en">{t.english}</option>
+                            <option value="hi">{t.hindi}</option>
+                            <option value="kn">{t.kannada}</option>
+                            <option value="ta">{t.tamil}</option>
+                            <option value="te">{t.telugu}</option>
+                        </select>
+                    </label>
                     {/* Dark Mode Toggle */}
                     <button className="dark-mode-toggle" onClick={toggleDarkMode}>
                         {darkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}
@@ -85,7 +96,7 @@ const Home = () => {
 
                 {/* Footer */}
                 <footer>
-                    <p>© 2025 Healthcare Web App | All Rights Reserved</p>
+                    <p>© 2025 Careline | All Rights Reserved</p>
                 </footer>
             </div>
     );

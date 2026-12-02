@@ -19,9 +19,12 @@ const Dataset = () => {
     const filteredAppointments = useMemo(() => {
         if (!dataset) return [];
         const query = search.trim().toLowerCase();
-        return dataset.appointments.filter((appointment) => {
+        const appointments = Array.isArray(dataset.appointments) ? dataset.appointments : [];
+        return appointments.filter((appointment) => {
             const matchesStatus = statusFilter === "All statuses" || appointment.status === statusFilter;
-            const matchesSearch = !query || Object.values(appointment).some((value) => value.toLowerCase().includes(query));
+            const matchesSearch = !query || Object.values(appointment).some((value) =>
+                value != null && String(value).toLowerCase().includes(query)
+            );
             return matchesStatus && matchesSearch;
         });
     }, [dataset, search, statusFilter]);
@@ -30,8 +33,11 @@ const Dataset = () => {
     if (!dataset) return <main className="dataset-page"><p>Loading historical appointments...</p></main>;
 
     const completed = dataset.statuses.find(({ status }) => status === "Completed")?.count || 0;
-    const busiestMonth = dataset.months.reduce((best, month) => month.count > best.count ? month : best, dataset.months[0]);
-    const peak = Math.max(...dataset.months.map(({ count }) => count));
+    const months = Array.isArray(dataset.months) ? dataset.months : [];
+    const busiestMonth = months.length
+        ? months.reduce((best, month) => month.count > best.count ? month : best, months[0])
+        : { month: "2023-01", count: 0 };
+    const peak = Math.max(1, ...months.map(({ count }) => Number(count) || 0));
 
     return (
         <main className="dataset-page">
@@ -48,7 +54,7 @@ const Dataset = () => {
                 <article><span>Records</span><strong>{dataset.total}</strong><small>Across the full year</small></article>
                 <article><span>Completed</span><strong>{completed}</strong><small>{Math.round((completed / dataset.total) * 100)}% of appointments</small></article>
                 <article><span>Busiest month</span><strong>{formatMonth(busiestMonth.month)}</strong><small>{busiestMonth.count} appointments</small></article>
-                <article><span>Patients</span><strong>{new Set(dataset.appointments.map(({ patient_id }) => patient_id)).size}</strong><small>Unique patient IDs</small></article>
+                <article><span>Patients</span><strong>{new Set((Array.isArray(dataset.appointments) ? dataset.appointments : []).map(({ patient_id }) => patient_id)).size}</strong><small>Unique patient IDs</small></article>
             </section>
 
             <section className="dataset-analysis">
@@ -64,7 +70,7 @@ const Dataset = () => {
                 <div className="dataset-panel monthly-panel">
                     <div className="dataset-panel-heading"><h2>Appointments by month</h2><span>2023</span></div>
                     <div className="month-chart" role="img" aria-label="Bar chart showing appointments per month">
-                        {dataset.months.map(({ month, count }) => (
+                        {months.map(({ month, count }) => (
                             <div className="month-column" key={month} title={`${formatMonth(month)}: ${count}`}>
                                 <span className="month-count">{count}</span>
                                 <span className="month-bar" style={{ height: `${Math.max((count / peak) * 100, 5)}%` }} />

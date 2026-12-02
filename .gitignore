@@ -28,3 +28,34 @@ healthcare_backend/.vscode/
 .env
 .venv/
 .vscode/
+
+
+# Additional Python / ML
+**/__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local ML artifacts and private datasets
+healthcare_backend/ml/models/*.joblib
+healthcare_backend/data/*.csv
+healthcare_backend/db.sqlite3*
+healthcare_backend/db.sqlite3.backup
+
+# Local model experiment outputs
+healthcare_backend/ml/*.joblib
+
+# Local environments and secrets
+**/.venv/
+**/venv/
+**/.env
+**/.env.*
+!**/.env.example
+
+# ZIP backups and temporary archives
+*.zip
+
+# Unverified public analytics datasets
+healthcare_frontend/public/analytics-data/*.csv

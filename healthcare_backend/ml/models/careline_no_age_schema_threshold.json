@@ -1,0 +1,23 @@
+{
+    "model_name": "Careline No-Age Schema-Compatible No-Show Model",
+    "model_version": "1.0",
+    "threshold": 0.2176936711240706,
+    "features": [
+        "waiting_days",
+        "appointment_weekday",
+        "appointment_month"
+    ],
+    "target": "No-show",
+    "selection_method": "Maximum validation precision subject to recall >= 0.70",
+    "validation_precision": 0.2771269672228139,
+    "validation_recall": 0.7259764414135151,
+    "test_roc_auc": 0.6888438155015516,
+    "test_pr_auc": 0.27863328376095,
+    "test_precision": 0.28124288641019807,
+    "test_recall": 0.6071253071253071,
+    "test_f1": 0.384411947728687,
+    "training_dataset": "Medical Appointment No Shows",
+    "training_dataset_records": 110521,
+    "test_records": 21986,
+    "note": "Research candidate. Requires local Careline validation before operational use."
+}

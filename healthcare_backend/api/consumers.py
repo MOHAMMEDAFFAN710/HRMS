@@ -9,7 +9,7 @@ from django.core.cache import cache
 from django.db import transaction
 from django.utils import timezone
 
-from .models import Appointment, Consultation, ConsultationSocketTicket, Message
+from .models import Appointment, Consultation, ConsultationSocketTicket, Message, Notification
 
 
 class ConsultationConsumer(AsyncWebsocketConsumer):
@@ -61,6 +61,47 @@ class ConsultationConsumer(AsyncWebsocketConsumer):
         if payload.get("type") == "heartbeat":
             await database_sync_to_async(cache.expire)(self.presence_key, 90)
             await self.send(text_data=json.dumps({"type": "heartbeat_ack"}))
+            return
+
+        # Call lifecycle events are role-checked here so a patient cannot
+        # accept their own call and a doctor cannot impersonate a caller.
+        event_type = payload.get("type")
+        if event_type in ("call_request", "call_accept", "call_decline"):
+            result = await database_sync_to_async(self.process_call_event)(event_type)
+            if result.get("error"):
+                await self.send(text_data=json.dumps({"type": "error", "message": result["error"]}))
+                return
+
+            event_payload = {
+                "type": result["event_type"],
+                "participant_id": self.scope["user"].pk,
+                "role": self.scope["user"].role,
+                "consultation_id": self.consultation_id,
+                "appointment_id": result["appointment_id"],
+            }
+            if event_type == "call_request":
+                await self.send(text_data=json.dumps({
+                    "type": "call_ringing",
+                    "appointment_id": result["appointment_id"],
+                    "consultation_id": self.consultation_id,
+                    "message": "Calling the doctor. Waiting for them to accept.",
+                }))
+            elif event_type == "call_accept":
+                await self.send(text_data=json.dumps({
+                    "type": "call_accepted_ack",
+                    "appointment_id": result["appointment_id"],
+                    "consultation_id": self.consultation_id,
+                }))
+            else:
+                await self.send(text_data=json.dumps({
+                    "type": "call_declined_ack",
+                    "appointment_id": result["appointment_id"],
+                    "consultation_id": self.consultation_id,
+                }))
+            await self.channel_layer.group_send(
+                self.group_name,
+                {"type": "peer.event", "payload": event_payload},
+            )
             return
 
         if payload.get("type") == "chat":
@@ -150,6 +191,65 @@ class ConsultationConsumer(AsyncWebsocketConsumer):
                 "peer_role": other_role,
             }
 
+    def process_call_event(self, event_type):
+        """Validate a call lifecycle event and persist a doctor notification."""
+        consultation = Consultation.objects.select_related(
+            "appointment__patient__user", "appointment__doctor__user"
+        ).filter(pk=self.consultation_id).first()
+        if not consultation:
+            return {"error": "Consultation not found"}
+
+        appointment = consultation.appointment
+        user = self.scope["user"]
+        if consultation.ended_at or appointment.status not in (
+            Appointment.CONFIRMED, Appointment.IN_PROGRESS
+        ):
+            return {"error": "This appointment is not available for a call"}
+
+        if event_type == "call_request":
+            if user.pk != appointment.patient.user_id:
+                return {"error": "Only the patient can initiate the call"}
+            Notification.objects.create(
+                recipient=appointment.doctor.user,
+                title="Incoming consultation call",
+                message=(
+                    f"The patient is calling for appointment #{appointment.pk}. "
+                    "Open the consultation and accept the call."
+                ),
+            )
+            return {
+                "event_type": "incoming_call",
+                "appointment_id": appointment.pk,
+            }
+
+        if event_type == "call_accept":
+            if user.pk != appointment.doctor.user_id:
+                return {"error": "Only the assigned doctor can accept the call"}
+            Notification.objects.create(
+                recipient=appointment.patient.user,
+                title="Doctor accepted your call",
+                message=f"The doctor accepted the call for appointment #{appointment.pk}.",
+            )
+            return {
+                "event_type": "call_accepted",
+                "appointment_id": appointment.pk,
+            }
+
+        if event_type == "call_decline":
+            if user.pk != appointment.doctor.user_id:
+                return {"error": "Only the assigned doctor can decline the call"}
+            Notification.objects.create(
+                recipient=appointment.patient.user,
+                title="Call not accepted",
+                message=f"The doctor could not accept the call for appointment #{appointment.pk}. Please try again or contact the clinic.",
+            )
+            return {
+                "event_type": "call_declined",
+                "appointment_id": appointment.pk,
+            }
+
+        return {"error": "Unsupported call event"}
+
     @staticmethod
     def valid_signal(payload):
         message_type = payload.get("type")
@@ -170,6 +270,8 @@ class ConsultationConsumer(AsyncWebsocketConsumer):
         if message_type == "call_ended":
             return True
         if message_type == "heartbeat":
+            return True
+        if message_type in ("call_request", "call_accept", "call_decline"):
             return True
         return False
 
