@@ -3,10 +3,10 @@ import "../styles/Analytics.css";
 
 const FILES = [
   { id: "appointments", label: "Appointments", file: "appointments.csv" },
-  { id: "medicines", label: "Medicines", file: "medicines.csv" },
-  { id: "thermal", label: "Urban Climate", file: "urban_thermal.csv" },
+  { id: "medicines", label: "Medicines", file: "medicine_dataset.csv" },
+  { id: "thermal", label: "Urban Climate", file: "india_urban_thermal.csv" },
   { id: "nipah", label: "Nipah Monitoring", file: "nipah_bangladesh_2026.csv" },
-  { id: "symptoms", label: "Symptoms", file: "medical_symptoms.csv" },
+  { id: "symptoms", label: "Symptoms", file: "medical-symtoms.csv" },
 ];
 
 function parseCSV(text) {

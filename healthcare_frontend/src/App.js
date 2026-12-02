@@ -1,4 +1,6 @@
 import React, { useContext } from "react";
+import { useLocation } from "react-router-dom";
+
 import {
   BrowserRouter as Router,
   Routes,
@@ -27,9 +29,10 @@ import "./App.css";
 
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useContext(AuthContext);
+  const location = useLocation();
 
   if (loading) return <div className="loading-spinner">Loading...</div>;
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) return <Navigate to="/login" replace state={{ from: `${location.pathname}${location.search}` }} />;
   return children;
 };
 

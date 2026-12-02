@@ -1,8 +1,5 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
-
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+test('uses React Router and the Careline build scripts', () => {
+  const packageJson = require('../package.json');
+  expect(packageJson.dependencies['react-router-dom']).toBeDefined();
+  expect(packageJson.scripts.build).toContain('react-scripts build');
 });

@@ -55,6 +55,15 @@ export default function AppointmentDetails() {
     ? (patient?.first_name || patient?.username || "Patient")
     : `Dr. ${doctor?.last_name || doctor?.username || "Clinician"}`;
   const canJoin = ["CONFIRMED", "IN_PROGRESS"].includes(status);
+  const copyConsultationLink = async () => {
+    const link = `${window.location.origin}/video-consult?appointment=${encodeURIComponent(appointment.id)}`;
+    try {
+      await navigator.clipboard.writeText(link);
+      setError("");
+    } catch (copyError) {
+      setError("Could not copy the link. Copy this address from the browser: " + link);
+    }
+  };
 
   return <main className="appointment-detail-page">
     <Link className="appointment-detail-back" to="/appointments">{`← ${t.backAppointments}`}</Link>
@@ -79,6 +88,7 @@ export default function AppointmentDetails() {
         <h2>Ready for your consultation?</h2>
         <p>{isDoctor ? "Open the consultation room and join. The patient can join the same room when ready." : "Open the dedicated video consultation page. You can check your camera and microphone before joining; the doctor must join the same room."}</p>
         <button onClick={() => navigate(`/video-consult?appointment=${encodeURIComponent(appointment.id)}`)}>Open video consultation →</button>
+        <button className="secondary" onClick={copyConsultationLink}>Copy consultation link</button>
       </div>}
       {status === "COMPLETED" && <p className="appointment-detail-note">This consultation is marked completed.</p>}
       {status === "CANCELLED" && <p className="appointment-detail-note">This appointment was cancelled.</p>}

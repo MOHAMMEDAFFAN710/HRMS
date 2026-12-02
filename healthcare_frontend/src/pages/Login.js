@@ -1,5 +1,5 @@
 import React, { useContext, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import AuthExperience from "../components/AuthExperience";
 import { AuthContext } from "../contexts/AuthContext";
 
@@ -7,14 +7,20 @@ const Login = ({ role = "patient" }) => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const navigate = useNavigate();
+    const location = useLocation();
     const { login } = useContext(AuthContext);
     const [error, setError] = useState("");
 
     const handleLogin = async (e) => {
         e.preventDefault();
         setError("");
-        try { await login({ username: email, password, role }); navigate(role === "doctor" ? "/appointments" : "/"); }
-        catch (requestError) { setError(requestError.response?.data?.error || "We could not sign you in."); }
+        try {
+            await login({ username: email, password, role });
+            const returnTo = location.state?.from;
+            navigate(returnTo && returnTo.startsWith("/") ? returnTo : (role === "doctor" ? "/appointments" : "/"), { replace: true });
+        } catch (requestError) {
+            setError(requestError.response?.data?.error || "We could not sign you in.");
+        }
     };
 
     return (

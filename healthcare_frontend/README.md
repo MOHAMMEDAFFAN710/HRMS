@@ -84,3 +84,9 @@ The app uses Google's public STUN server by default. STUN alone cannot connect e
 - `CARELINE_REDIS_URL`: recommended shared Redis URL for Channels groups and participant-presence leases when running multiple backend workers. Without it, the development in-memory channel layer only works within one process.
 
 Automated tests cover REST authorization and two-participant ASGI signaling. Actual camera/microphone quality and cross-network TURN behavior still require two logged-in devices/browsers with media permissions and an externally reachable TURN service; these were not simulated by the automated tests.
+
+### LAN access and secure media testing
+
+Start the frontend with `npm start` (it binds to `0.0.0.0`). Start Django with `python manage.py runserver 0.0.0.0:8000` from `healthcare_backend`. On Linux, find the laptop LAN address with `hostname -I` or `ip addr`. Open `http://<LAN-IP>:3000` on another device on the same Wi-Fi.
+
+Set `DJANGO_ALLOWED_HOSTS=<LAN-IP>,localhost,127.0.0.1`, `DJANGO_CORS_ALLOWED_ORIGINS=http://<LAN-IP>:3000`, and matching CSRF origins. Camera and microphone permissions require HTTPS except on localhost. For same-network phone testing, use a trusted local HTTPS proxy/tunnel and set `REACT_APP_API_URL=https://<host>/api/` plus `REACT_APP_WS_URL=wss://<host>`. Do not expose Django directly to the public internet.

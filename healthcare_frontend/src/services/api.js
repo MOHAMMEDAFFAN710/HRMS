@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const configuredUrl = process.env.REACT_APP_API_URL || "http://127.0.0.1:8000/api/";
+const lanApiUrl = `${window.location.protocol}//${window.location.hostname}:8000/api/`;
+const configuredUrl = process.env.REACT_APP_API_URL || lanApiUrl;
 const API_URL = configuredUrl.endsWith("/") ? configuredUrl : `${configuredUrl}/`;
 
 const API = axios.create({
