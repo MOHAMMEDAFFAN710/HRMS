@@ -23,3 +23,7 @@
 @media (max-width: 440px) {
     .auth-registration .auth-field-row { gap: 12px; }
 }
+/* Make the register-page textareas match the underlined inputs (AuthForm.css only styles <input>). */
+.auth-experience .auth-field textarea { width: 100%; min-height: 48px; padding: 14px 0; border: 0; border-bottom: 1px solid var(--auth-line); border-radius: 0; outline: 0; background: transparent; color: var(--auth-ink); font: 14px 'Manrope', sans-serif; line-height: 1.5; resize: vertical; transition: border-color .25s ease, padding .25s ease; }
+.auth-experience .auth-field textarea::placeholder { color: rgba(234,246,240,.32); }
+.auth-experience .auth-field textarea:focus { padding-left: 8px; border-bottom-color: #8bd6be; }

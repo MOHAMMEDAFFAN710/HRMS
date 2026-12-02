@@ -20,3 +20,8 @@
 .appointment-row .appointment-call-link { display: inline-flex; align-items: center; gap: 8px; padding: 10px 13px; color: #f2f5ee; background: #173638; font-size: .72rem; }
 .appointment-row .appointment-call-link:hover { color: #102326; background: #b9eee1; }
 @media (max-width: 700px) { .profile-page, .appoint-main { padding: 52px 7vw 60px; }.profile-page h1, .appoint-main h1 { font-size: 4rem; }.profile-form { grid-template-columns: 1fr; }.appointment-top, .appointment-row { align-items: flex-start; flex-direction: column; }.appointment-row > div:last-child { flex-wrap: wrap; } }
+
+.profile-form .whatsapp-consent { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.profile-form .whatsapp-consent input { width: 16px; height: 16px; margin: 0; padding: 0; flex: 0 0 auto; accent-color: #102326; cursor: pointer; }
+.profile-form select { border: 0; border-bottom: 1px solid rgba(16,35,38,.2); border-radius: 0; padding: 15px 4px; color: #102326; background: transparent; font: inherit; text-transform: none; letter-spacing: normal; cursor: pointer; }
+.profile-form button { grid-column: 1 / -1; align-self: start; padding: 12px 24px; }

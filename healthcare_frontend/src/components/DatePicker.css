@@ -1,0 +1,29 @@
+.date-field { position: relative; display: flex; align-items: center; }
+.date-field .date-field-input { flex: 1; color-scheme: dark; }
+/* Hide the browser's own calendar icon; we use our own button instead. */
+.date-field .date-field-input::-webkit-calendar-picker-indicator { display: none; }
+.date-field-toggle { position: absolute; right: 0; display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; color: var(--auth-ink, #eaf6f0); background: transparent; cursor: pointer; opacity: .8; transition: opacity .2s ease, background .2s ease; }
+.date-field-toggle:hover, .date-field-toggle[aria-expanded="true"] { opacity: 1; background: rgba(234, 246, 240, .1); }
+.date-panel { position: absolute; top: calc(100% + 10px); left: 0; z-index: 40; width: 280px; padding: 10px; border: 1px solid rgba(242, 245, 238, .45); border-radius: 8px; color: #102326; background: rgba(242, 245, 238, .5); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); box-shadow: 0 14px 34px rgba(0, 0, 0, .18); font-family: 'Manrope', sans-serif; }
+.date-panel :where(button) { border: 0; color: inherit; background: transparent; font: inherit; cursor: pointer; }
+.date-panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.date-panel-title { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 5px; font-size: 13px; font-weight: 700; }
+.date-panel-title span { font-size: 9px; }
+.date-panel-arrows { display: flex; gap: 2px; }
+.date-panel-arrows button { width: 30px; height: 30px; border-radius: 5px; font-size: 18px; line-height: 1; }
+.date-panel-title:hover, .date-panel-arrows button:hover, .date-panel :where(button):focus-visible { background: rgba(16, 35, 38, .1); outline: none; }
+.date-panel-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 4px; color: rgba(16, 35, 38, .6); font-size: 10px; font-weight: 700; text-align: center; text-transform: uppercase; letter-spacing: .04em; }
+.date-panel-weekdays span { padding: 4px 0; }
+.date-panel-grid { display: grid; gap: 2px; }
+.date-panel-days { grid-template-columns: repeat(7, 1fr); }
+.date-panel-wide { grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 4px 0; }
+.date-panel-cell { height: 34px; border-radius: 5px; font-size: 12px; font-weight: 600; transition: background .15s ease; }
+.date-panel-wide .date-panel-cell { height: 42px; }
+.date-panel-cell:hover:not(:disabled) { background: rgba(16, 35, 38, .1); }
+.date-panel-cell.is-today { box-shadow: inset 0 0 0 1px rgba(16, 35, 38, .45); }
+.date-panel-cell.is-selected, .date-panel-cell.is-selected:hover { background: rgba(16, 35, 38, .16); font-weight: 800; }
+.date-panel-cell:disabled { color: rgba(16, 35, 38, .3); cursor: not-allowed; }
+.date-panel-footer { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(16, 35, 38, .12); }
+.date-panel-footer button { padding: 6px 8px; border-radius: 5px; color: #173638; font-size: 12px; font-weight: 700; }
+.date-panel-footer button:hover:not(:disabled) { background: rgba(16, 35, 38, .1); }
+.date-panel-footer button:disabled { opacity: .4; cursor: not-allowed; }

@@ -1,0 +1,12 @@
+.account-menu { position: relative; display: inline-block; }
+.account-menu-trigger { display: inline-flex; align-items: center; gap: 8px; padding: 4px 6px 4px 4px; border: 1px solid rgba(16, 35, 38, .18); border-radius: 999px; color: #102326; background: transparent; font: 600 11px 'Manrope', sans-serif; cursor: pointer; transition: border-color .2s ease, background .2s ease; }
+.account-menu-trigger:hover, .account-menu-trigger[aria-expanded="true"] { border-color: rgba(16, 35, 38, .45); background: rgba(16, 35, 38, .05); }
+.account-menu-avatar { display: inline-grid; width: 24px; height: 24px; place-items: center; border-radius: 50%; color: #f2f5ee; background: #173638; font-size: 11px; }
+.account-menu-name { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-menu-caret { font-size: 9px; transition: transform .2s ease; }
+.account-menu-trigger[aria-expanded="true"] .account-menu-caret { transform: rotate(180deg); }
+.account-menu-list { position: absolute; top: calc(100% + 10px); right: 0; z-index: 40; display: grid; min-width: 200px; padding: 6px; border: 1px solid rgba(16, 35, 38, .12); border-radius: 8px; background: rgba(242, 245, 238, .92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 14px 34px rgba(16, 35, 38, .16); }
+.account-menu-email { margin: 0 0 4px; padding: 8px 10px 10px; overflow: hidden; border-bottom: 1px solid rgba(16, 35, 38, .1); color: #667b80; font: 11px 'Manrope', sans-serif; text-overflow: ellipsis; white-space: nowrap; }
+.account-menu-list a, .account-menu-list button { display: block; width: 100%; padding: 9px 10px; border: 0; border-radius: 5px; color: #102326; background: transparent; font: 600 12px 'Manrope', sans-serif; text-align: left; text-decoration: none; cursor: pointer; }
+.account-menu-list a:hover, .account-menu-list button:hover, .account-menu-list a:focus-visible, .account-menu-list button:focus-visible { background: rgba(16, 35, 38, .08); outline: none; }
+.account-menu-list button { color: #bb604f; }

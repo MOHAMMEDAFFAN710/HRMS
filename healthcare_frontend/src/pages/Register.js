@@ -1,13 +1,15 @@
 import React, { useContext, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import AuthExperience from "../components/AuthExperience";
+import DatePicker, { localToday } from "../components/DatePicker";
 import API from "../services/api";
 import { AuthContext } from "../contexts/AuthContext";
 import "../styles/AuthRegistration.css";
 
 const Register = () => {
     const [form, setForm] = useState({ first_name: "", last_name: "", email: "", password: "", confirm_password: "", phone: "", date_of_birth: "", medical_history: "", allergies: "", emergency_contact: "", specialization: "", languages: "", experience_years: "" });
-    const [role, setRole] = useState("patient");
+    const [searchParams] = useSearchParams();
+    const role = searchParams.get("role") === "doctor" ? "doctor" : "patient";
     const [error, setError] = useState("");
     const [submitting, setSubmitting] = useState(false);
     const navigate = useNavigate();
@@ -45,7 +47,7 @@ const Register = () => {
             <p className="auth-intro">Your details are saved to your private {role} profile and can be updated later.</p>
             {error && <p role="alert" className="auth-error">{error}</p>}
             <form className="auth-form" onSubmit={handleRegister}>
-                <div className="auth-field"><label htmlFor="register-role">Account type</label><select id="register-role" value={role} onChange={(event) => setRole(event.target.value)}><option value="patient">Patient</option><option value="doctor">Doctor / clinician</option></select></div>
+                
                 <div className="auth-field-row">
                     <div className="auth-field"><label htmlFor="register-first-name">First name</label><input id="register-first-name" name="first_name" autoComplete="given-name" value={form.first_name} onChange={updateField} required /></div>
                     <div className="auth-field"><label htmlFor="register-last-name">Last name</label><input id="register-last-name" name="last_name" autoComplete="family-name" value={form.last_name} onChange={updateField} required /></div>
@@ -53,7 +55,7 @@ const Register = () => {
                 <div className="auth-field"><label htmlFor="register-email">Email address</label><input id="register-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" value={form.email} onChange={updateField} required /></div>
                 <div className="auth-field"><label htmlFor="register-phone">Phone number</label><input id="register-phone" name="phone" type="tel" autoComplete="tel" value={form.phone} onChange={updateField} /></div>
                 {role === "patient" ? <>
-                    <div className="auth-field"><label htmlFor="register-dob">Date of birth</label><input id="register-dob" name="date_of_birth" type="date" autoComplete="bday" value={form.date_of_birth} onChange={updateField} /></div>
+                    <div className="auth-field"><label htmlFor="register-dob">Date of birth</label><DatePicker id="register-dob" name="date_of_birth" autoComplete="bday" value={form.date_of_birth} max={localToday()} onChange={(value) => setForm((current) => ({ ...current, date_of_birth: value }))} /></div>
                     <div className="auth-field"><label htmlFor="register-history">Medical history</label><textarea id="register-history" name="medical_history" rows="2" placeholder="Conditions or relevant history (optional)" value={form.medical_history} onChange={updateField} /></div>
                     <div className="auth-field"><label htmlFor="register-allergies">Allergies</label><textarea id="register-allergies" name="allergies" rows="2" placeholder="List allergies, or leave blank" value={form.allergies} onChange={updateField} /></div>
                     <div className="auth-field"><label htmlFor="register-emergency">Emergency contact</label><input id="register-emergency" name="emergency_contact" placeholder="Name and phone number (optional)" value={form.emergency_contact} onChange={updateField} /></div>

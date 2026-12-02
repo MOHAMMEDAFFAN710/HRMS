@@ -27,7 +27,7 @@ const Login = ({ role = "patient" }) => {
                 <div className="auth-field"><label htmlFor="login-password">Password</label><input id="login-password" type="password" autoComplete="current-password" placeholder="Your password" value={password} onChange={(e) => setPassword(e.target.value)} required /></div>
                 <button className="auth-submit" type="submit">Sign in as {role} <span>↗</span></button>
             </form>
-            {role === "patient" ? <p className="auth-switch">New to careline? <Link to="/register">Create a patient account</Link><br /><Link to="/doctor-login">Doctor sign in</Link></p> : <p className="auth-switch">Clinician new to careline? <Link to="/register">Create a doctor account</Link><br /><Link to="/login">Patient sign in</Link></p>}
+            {role === "patient" ? <p className="auth-switch">New to careline? <Link to="/register">Create a patient account</Link><br /><Link to="/doctor-login">Doctor sign in</Link></p> : <p className="auth-switch">Clinician new to careline? <Link to="/register?role=doctor">Create a doctor account</Link><br /><Link to="/login">Patient sign in</Link></p>}
         </AuthExperience>
     );
 };

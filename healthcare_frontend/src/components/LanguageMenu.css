@@ -1,0 +1,8 @@
+.language-menu { position: relative; display: inline-block; flex: 0 0 auto; margin-right: 24px; }
+.language-menu-trigger { display: inline-flex; align-items: center; gap: 6px; padding: 5px 2px; border: 0; border-bottom: 1px solid currentColor; color: inherit; background: transparent; font: 600 10px 'Manrope', sans-serif; letter-spacing: .04em; cursor: pointer; }
+.language-menu-trigger span { font-size: 9px; transition: transform .2s ease; }
+.language-menu-trigger[aria-expanded="true"] span { transform: rotate(180deg); }
+.language-menu-list { position: absolute; top: calc(100% + 10px); right: 0; z-index: 40; min-width: 140px; margin: 0; padding: 6px; list-style: none; border: 1px solid rgba(242, 245, 238, .45); border-radius: 8px; background: rgba(242, 245, 238, .5); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); box-shadow: 0 14px 34px rgba(0, 0, 0, .18); }
+.language-menu-list button { display: block; width: 100%; padding: 8px 10px; border: 0; border-radius: 5px; color: #102326; background: transparent; font: 600 12px 'Manrope', sans-serif; text-align: left; cursor: pointer; }
+.language-menu-list button:hover, .language-menu-list button:focus-visible { background: rgba(16, 35, 38, .1); outline: none; }
+.language-menu-list li[aria-selected="true"] button { background: rgba(16, 35, 38, .16); }

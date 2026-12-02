@@ -18,6 +18,9 @@
 .main-content .experience-page .experience-nav .language-switcher select,
 .main-content .experience-page .nav-cta { border-color: rgba(242,245,238,.72); }
 .main-content .experience-page .experience-nav .menu-toggle span { background: #f2f5ee; }
+.main-content .experience-page .experience-links a { opacity: .92; }
+.main-content .experience-page .experience-links a:hover { opacity: 1; }
+.main-content .experience-page .nav-signup { margin-right: 24px; }
 .main-content .experience-page .hero-description,
 .main-content .experience-page .statement-note,
 .main-content .experience-page .section-kicker,

@@ -23,11 +23,12 @@
 @media (max-width: 700px) {
     .careline-page-header { grid-template-columns: 1fr auto; gap: 12px; padding: 14px 6vw; }
     .careline-page-header > nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: 20px; padding-top: 8px; }
-    .care-account-actions { grid-column: 2; grid-row: 1; }
+    .careline-header-tools { grid-column: 2; grid-row: 1; }
 }
 @media (max-width: 390px) {
-    .care-account-name { display: none; }
+    .account-menu-name { max-width: 70px; }
     .careline-page-header > nav { gap: 14px; }
 }
-.careline-language-select select { max-width: 118px; padding: 7px 8px; border: 1px solid rgba(16,35,38,.25); background: #f2f5ee; color: #102326; font: 600 11px Manrope, sans-serif; }
-.careline-language-select { display: inline-flex; align-items: center; }
+.careline-header-tools { display: flex; align-items: center; justify-content: flex-end; gap: 22px; }
+.careline-header-tools .careline-header-language { margin-right: 0; }
+.careline-header-tools .language-menu-trigger { font-size: 11px; }
