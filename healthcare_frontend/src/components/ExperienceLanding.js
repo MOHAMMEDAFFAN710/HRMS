@@ -8,6 +8,7 @@ import './ExperienceLanding.css';
 import { useContext } from 'react';
 import { AuthContext } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
+import LanguageMenu from './LanguageMenu';
 import AccountActions from './AccountActions';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -145,7 +146,7 @@ function ExperienceLanding() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pageRef = useRef(null);
   const { user } = useContext(AuthContext);
-  const { language, changeLanguage, t } = useLanguage();
+  const { t } = useLanguage();
 
   useEffect(() => {
     const context = gsap.context(() => {
@@ -180,7 +181,7 @@ function ExperienceLanding() {
           {user && <Link to="/profile" onClick={() => setMenuOpen(false)}>{t.navProfile}</Link>}
           {user?.role === 'doctor' && <Link to="/dataset" onClick={() => setMenuOpen(false)}>{t.navDataset}</Link>}
         </nav>
-        <label className="language-switcher"><span className="sr-only">{t.language}</span><select value={language} onChange={(event) => changeLanguage(event.target.value)} aria-label={t.language}><option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option></select></label>
+        <LanguageMenu />
         {!user && <Link to="/register" className="nav-cta nav-signup">{t.signUp} <span>↗</span></Link>}
         <Link to={user ? "/telemedicine" : "/login"} className="nav-cta">{user ? t.openCare : t.signIn} <span>↗</span></Link>
         {user && <AccountActions />}
