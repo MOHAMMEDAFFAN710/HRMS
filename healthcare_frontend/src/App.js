@@ -18,6 +18,7 @@ import Register from "./pages/Register";
 import ExperienceLanding from "./components/ExperienceLanding";
 import Profile from "./pages/Profile";
 import Dataset from "./pages/Dataset";
+import MLDashboard from "./pages/MLDashboard";
 import Analytics from "./pages/Analytics";
 import HealthAwareness from "./pages/HealthAwareness";
 import CarelinePageHeader from "./components/CarelinePageHeader";
@@ -110,6 +111,20 @@ function App() {
                   <>
                     <CarelinePageHeader />
                     <Dataset />
+                  </>
+                </DoctorOnlyRoute>
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/model-insights"
+            element={
+              <ProtectedRoute>
+                <DoctorOnlyRoute>
+                  <>
+                    <CarelinePageHeader />
+                    <MLDashboard />
                   </>
                 </DoctorOnlyRoute>
               </ProtectedRoute>

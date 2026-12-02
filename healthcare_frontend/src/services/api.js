@@ -58,6 +58,7 @@ const api = {
   getAppointments: () => API.get("appointments/"),
   getAppointment: (id) => API.get(`appointments/${id}/`),
   getHistoricalAppointments: () => API.get("historical-appointments/"),
+  getMlResults: () => API.get("ml-results/"),
   createAppointment: (data) => API.post("appointments/", data),
   transitionAppointment: (id, status) =>
     API.post(`appointments/${id}/transition/`, { status }),
