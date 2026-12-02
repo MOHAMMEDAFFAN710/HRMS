@@ -1,7 +1,7 @@
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
-from . import views
+from . import ml_views, views
 
 router = DefaultRouter()
 router.register(r"appointments", views.AppointmentViewSet, basename="appointment")
@@ -17,6 +17,7 @@ urlpatterns = [
     path("", include(router.urls)),
     path("health-check/", views.health_check),
     path("historical-appointments/", views.historical_appointments, name="historical-appointments"),
+    path("ml-results/", ml_views.ml_results, name="ml-results"),
     path("register/", views.register, name="register"),
     path("login/", views.user_login, name="login"),
     path("logout/", views.user_logout, name="logout"),
