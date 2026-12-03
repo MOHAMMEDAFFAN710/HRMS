@@ -191,6 +191,23 @@ git checkout -b feature/your-feature
 3. Make and test your changes
 4. Commit with a clear message
 5. Push the branch and open a pull request
+##Results
+<img width="1920" height="1080" alt="Screenshot_20261203_110529" src="https://github.com/user-attachments/assets/99088385-74ef-42b8-8ff4-7a4ada7e5517" />
+<img width="1920" height="1080" alt="Screenshot_20261203_110513" src="https://github.com/user-attachments/assets/868aa77a-2053-4e7a-8b7f-1012f7a159af" />
+<img width="1920" height="1080" alt="Screenshot_20261202_183339" src="https://github.com/user-attachments/assets/c49e6d63-7bef-4e90-b630-5fd8106963e9" />
+
+
+<img width="1920" height="1080" alt="Screenshot_20261203_110549" src="https://github.com/user-attachments/assets/4a3ce898-bee8-432d-b66b-780ea668fdeb" />
+<img width="1920" height="1080" alt="Screenshot_20261203_110401" src="https://github.com/user-attachments/assets/1ab0938a-1457-4243-8a7f-a7644b3c512e" />
+<img width="1920" height="1080" alt="Screenshot_20261203_110438" src="https://github.com/user-attachments/assets/e9962424-28a5-417b-aa29-a429c854ec6f" />
+
+
+<img width="1920" height="1080" alt="Screenshot_20261203_110450" src="https://github.com/user-attachments/assets/136779d6-56cb-405e-89b1-46025c146ac3" />
+
+
+
+
+
 
 ## License
 
